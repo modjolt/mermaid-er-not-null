@@ -1,0 +1,1 @@
+Support a NOT NULL attribute key in erDiagram syntax (mermaid issue #4429 'Support NOT NULL attribute key for erDiagram syntax'): attribute keys accept NN alongside PK, FK and UK, also combined (e.g. 'PK, NN'), and NN is drawn in the key column the same way PK, FK and UK are; diagrams without NN render exactly as before.

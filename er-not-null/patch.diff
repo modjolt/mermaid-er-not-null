@@ -1,0 +1,101 @@
+diff --git a/.changeset/er-not-null-key.md b/.changeset/er-not-null-key.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..388d72d5d2b579a11db315d5053a5b4371e94dc9
+--- /dev/null
++++ b/.changeset/er-not-null-key.md
+@@ -0,0 +1,5 @@
++---
++'mermaid': minor
++---
++
++feat: Support `NN` (not null) as an attribute key in ER diagrams, alone or with `PK`, `FK` and `UK` (e.g. `PK, NN`)
+diff --git a/docs/syntax/entityRelationshipDiagram.md b/docs/syntax/entityRelationshipDiagram.md
+index 27d459c22fcf366a46120c4e63d19b40204acfe2..902afb284010cebde7afdc260a34bf8cf5cf730a 100644
+--- a/docs/syntax/entityRelationshipDiagram.md
++++ b/docs/syntax/entityRelationshipDiagram.md
+@@ -424,7 +424,7 @@ erDiagram
+ 
+ #### Attribute Keys and Comments
+ 
+-Attributes may also have a `key` or comment defined. Keys can be `PK`, `FK` or `UK`, for Primary Key, Foreign Key or Unique Key (markdown formatting and unicode is not supported for keys). To specify multiple key constraints on a single attribute, separate them with a comma (e.g., `PK, FK`). A `comment` is defined by double quotes at the end of an attribute. Comments themselves cannot have double-quote characters in them.
++Attributes may also have a `key` or comment defined. Keys can be `PK`, `FK`, `UK` or `NN`, for Primary Key, Foreign Key, Unique Key or Not Null (markdown formatting and unicode is not supported for keys). To specify multiple key constraints on a single attribute, separate them with a comma (e.g., `PK, FK` or `FK, NN`). A `comment` is defined by double quotes at the end of an attribute. Comments themselves cannot have double-quote characters in them.
+ 
+ ```mermaid
+ erDiagram
+diff --git a/packages/mermaid/src/diagrams/er/erTypes.ts b/packages/mermaid/src/diagrams/er/erTypes.ts
+index f1000965f90acdd3097f0a16ddca3576c2845084..26877549276f37be66ffe18157599ca9375cc683 100644
+--- a/packages/mermaid/src/diagrams/er/erTypes.ts
++++ b/packages/mermaid/src/diagrams/er/erTypes.ts
+@@ -17,7 +17,7 @@ export interface EntityNode {
+ export interface Attribute {
+   type: string;
+   name: string;
+-  keys: ('PK' | 'FK' | 'UK')[];
++  keys: ('PK' | 'FK' | 'UK' | 'NN')[];
+   comment: string;
+ }
+ 
+diff --git a/packages/mermaid/src/diagrams/er/parser/erDiagram.jison b/packages/mermaid/src/diagrams/er/parser/erDiagram.jison
+index c1c6f152492582344a667eaa98272fe894f1f64a..ad116d4ccc75d3a79f8570067b2788e74bee6c55 100644
+--- a/packages/mermaid/src/diagrams/er/parser/erDiagram.jison
++++ b/packages/mermaid/src/diagrams/er/parser/erDiagram.jison
+@@ -32,7 +32,7 @@ accDescr\s*"{"\s*                                { this.begin("acc_descr_multili
+ ":::"                           return 'STYLE_SEPARATOR';
+ ":"                             return 'COLON';
+ <block>\s+                      /* skip whitespace in block */
+-<block>\b((?:PK)|(?:FK)|(?:UK))\b      return 'ATTRIBUTE_KEY'
++<block>\b((?:PK)|(?:FK)|(?:UK)|(?:NN))\b      return 'ATTRIBUTE_KEY'
+ <block>([^\s]*)[~].*[~]([^\s]*)        return 'ATTRIBUTE_WORD';
+ <block>([\*A-Za-z_\u00C0-\uFFFF][A-Za-z0-9\-\_\[\]\(\)\.,\u00C0-\uFFFF\*]*)  return 'ATTRIBUTE_WORD';
+ <block>[`]                      { this.begin("block_bq"); }
+diff --git a/packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js b/packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js
+index d2a18c1f17c4ff90335e901f5774b2130422e3ee..254fc9eab32e0f076fbb42abde781e7bfa089750 100644
+--- a/packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js
++++ b/packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js
+@@ -384,6 +384,33 @@ describe('when parsing ER diagram it...', function () {
+     expect(entities.get(entity).attributes[4].comment).toBe('comment5');
+   });
+ 
++  it('should allow an entity with attributes that have a not null (NN) key, alone or with other keys', function () {
++    const entity = 'CUSTOMER';
++    const attribute1 = 'int id PK, NN';
++    const attribute2 = 'string email UK,NN "login"';
++    const attribute3 = 'int account_id FK , NN';
++    const attribute4 = 'string display_name NN';
++    const attribute5 = 'int order_id PK, FK, NN "comment5"';
++    const attribute6 = 'string nn_note';
++
++    erDiagram.parser.parse(
++      `erDiagram\n${entity} {\n${attribute1}\n${attribute2}\n${attribute3}\n${attribute4}\n${attribute5}\n${attribute6}\n}`
++    );
++    const entities = erDb.getEntities();
++    const attributes = entities.get(entity).attributes;
++    expect(attributes.length).toBe(6);
++    expect(attributes[0].keys).toEqual(['PK', 'NN']);
++    expect(attributes[1].keys).toEqual(['UK', 'NN']);
++    expect(attributes[1].comment).toBe('login');
++    expect(attributes[2].keys).toEqual(['FK', 'NN']);
++    expect(attributes[3].keys).toEqual(['NN']);
++    expect(attributes[3].name).toBe('display_name');
++    expect(attributes[4].keys).toEqual(['PK', 'FK', 'NN']);
++    expect(attributes[4].comment).toBe('comment5');
++    expect(attributes[5].keys).toEqual([]);
++    expect(attributes[5].name).toBe('nn_note');
++  });
++
+   it('should allow an entity with attribute that has a generic type', function () {
+     const entity = 'BOOK';
+     const attribute1 = 'type~T~ type';
+diff --git a/packages/mermaid/src/docs/syntax/entityRelationshipDiagram.md b/packages/mermaid/src/docs/syntax/entityRelationshipDiagram.md
+index 5c07e91255d244dca4c645960b0196c12f8bafb5..f4befd668e8116fd5448666160a1b84f5ecdbee2 100644
+--- a/packages/mermaid/src/docs/syntax/entityRelationshipDiagram.md
++++ b/packages/mermaid/src/docs/syntax/entityRelationshipDiagram.md
+@@ -281,7 +281,7 @@ erDiagram
+ 
+ #### Attribute Keys and Comments
+ 
+-Attributes may also have a `key` or comment defined. Keys can be `PK`, `FK` or `UK`, for Primary Key, Foreign Key or Unique Key (markdown formatting and unicode is not supported for keys). To specify multiple key constraints on a single attribute, separate them with a comma (e.g., `PK, FK`). A `comment` is defined by double quotes at the end of an attribute. Comments themselves cannot have double-quote characters in them.
++Attributes may also have a `key` or comment defined. Keys can be `PK`, `FK`, `UK` or `NN`, for Primary Key, Foreign Key, Unique Key or Not Null (markdown formatting and unicode is not supported for keys). To specify multiple key constraints on a single attribute, separate them with a comma (e.g., `PK, FK` or `FK, NN`). A `comment` is defined by double quotes at the end of an attribute. Comments themselves cannot have double-quote characters in them.
+ 
+ ```mermaid-example
+ erDiagram

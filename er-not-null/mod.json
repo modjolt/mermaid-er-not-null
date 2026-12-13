@@ -1,0 +1,63 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.23",
+  "id": "er-not-null",
+  "title": "Mark NOT NULL columns in Mermaid erDiagrams with an NN key, like PK, FK and UK",
+  "author": "ModJolt",
+  "app": "mermaid-js/mermaid",
+  "upstream": "https://github.com/mermaid-js/mermaid.git",
+  "base": {
+    "ref": "mermaid@12.4.1",
+    "sha": "9667c1be1b0735890aa3d2663b4bc3a9cd5be613"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "nn-key-rendered",
+      "run": "node \"$MODJOLT_CHECKS/er.mjs\" nn"
+    },
+    {
+      "name": "stock-unchanged",
+      "run": "node \"$MODJOLT_CHECKS/er.mjs\" unchanged"
+    }
+  ],
+  "files": [
+    ".changeset/er-not-null-key.md",
+    "docs/syntax/entityRelationshipDiagram.md",
+    "packages/mermaid/src/diagrams/er/erTypes.ts",
+    "packages/mermaid/src/diagrams/er/parser/erDiagram.jison",
+    "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js",
+    "packages/mermaid/src/docs/syntax/entityRelationshipDiagram.md"
+  ],
+  "guards": [
+    "stock-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "nn-key-rendered"
+    ],
+    "guards": [
+      "stock-unchanged"
+    ],
+    "on": {
+      "version": "mermaid@12.4.1",
+      "commit": "9667c1be1b0735890aa3d2663b4bc3a9cd5be613",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-13"
+    }
+  },
+  "setup": {
+    "install": "pnpm install --frozen-lockfile",
+    "test": "node_modules/.bin/vitest run packages/mermaid/src/diagrams/er/ packages/mermaid/src/diagram-api/diagram-orchestration.spec.ts packages/mermaid/src/mermaidAPI.spec.ts",
+    "hints": [
+      "package.json has a build script (pnpm build:esbuild && pnpm build:types). If the app must be built before it runs: modjolt config build \"npm run build\"",
+      "the test script chains several suites with &&; a failure in the first hides the rest. Consider: modjolt config test \"<suite one>; <suite two>\""
+    ],
+    "build": "node_modules/.bin/tsx -e '(async () => { const { build } = await import(\"esbuild\"); const { packageOptions } = await import(\"./.build/common.ts\"); const { generateLangium } = await import(\"./.build/generateLangium.ts\"); const { defaultOptions, getBuildConfig } = await import(\"./.esbuild/util.ts\"); await generateLangium(); await build({ ...getBuildConfig({ ...defaultOptions, options: packageOptions.parser, core: true }), logLevel: \"warning\" }); await build({ ...getBuildConfig({ ...defaultOptions, options: packageOptions.mermaid, format: \"iife\", minify: true }), outdir: process.env.MODJOLT_BUILD + \"/app\", sourcemap: false, logLevel: \"warning\" }); })().catch((e) => { console.error(e); process.exit(1); })'",
+    "run": "cd {copy} && node_modules/.bin/tsx .esbuild/build.ts && pnpm copy:editor && pnpm copy:mermaid && pnpm copy:dompurify && node_modules/.bin/sirv packages/mermaid/dist/mermaid-local-editor --host 127.0.0.1 --port 8093 --no-clear"
+  },
+  "hash": "4efd4fd53fea36d3d297fdec035a6f8f5c5d0e1d301e9e7f19b9f06d57f9b4bc"
+}
