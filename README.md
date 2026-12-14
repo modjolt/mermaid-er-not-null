@@ -36,7 +36,7 @@ This link is pinned to one exact version (commit `045de8d49f77fe8f6c408dfe2ece6c
 
 **[What it changes, its checks and evidence →](er-not-null/README.md)** · **Did it work for you? [Tell us](https://github.com/modjolt/modjolt/issues/new?template=it-worked.yml&title=Worked%3A%20modjolt/mermaid-er-not-null%20on%20%3Csystem%3E)** (two minutes, optional) · Problems with this mod: open an issue here (no tokens, private URLs or credentials). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
 
-Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the Mermaid project; the code change follows Mermaid's MIT licence ([UPSTREAM-LICENSE](er-not-null/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
+Made with [ModJolt](https://github.com/modjolt/modjolt), vibe modding: *Make the feature. Keep the change. Share the feature, not the fork.* Independent mod, not endorsed by the Mermaid project; the code change follows Mermaid's MIT licence ([UPSTREAM-LICENSE](er-not-null/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
 
 ---
 
