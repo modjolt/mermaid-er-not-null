@@ -8,26 +8,28 @@ In [Mermaid](https://github.com/mermaid-js/mermaid) **mermaid@12.4.1**, an `NN` 
 
 ## Try this mod
 
-**Where it works** (ModJolt 0.4.0-rc.3, adding this mod as someone else's code):
+**Where it works** (ModJolt 0.4.0-rc.4, adding this mod as someone else's code):
 
 | System | This mod | How we know |
 |---|---|---|
-| macOS (Apple silicon) | Not supported in 0.4.0-rc.3 | Its checks drive a browser, and on macOS ModJolt starts no browser for someone else's code. After your approval the import stops with the reason; `modjolt abort` leaves the mod out. |
-| Linux | Not yet verified | Tried by the maintainers, not verified yet: the no-network install-scripts step of 0.4.0-rc.2's isolated install fails in a Debian 13 VM: canvas (node-gyp) needs to download Node headers. |
+| macOS (Apple silicon) | Not supported natively on macOS | Its checks drive a browser, and on macOS ModJolt starts no browser for someone else's code. After your approval the import stops with the reason; `modjolt abort` leaves the mod out. |
+| Linux | Not yet verified | Tried by the maintainers, not verified yet: canvas needs Node headers in the no-network install step; ModJolt fetches them through its reviewed, pinned prefetch, not yet re-verified for this mod. |
 
 Build notes: Node.js 22. pnpm: on macOS use pnpm 10 or 11 (pnpm 12 cannot install isolated). Builds the app before its checks.
 
-For Linux: paste this into Claude Code on a Linux machine. This mod is not yet verified on Linux; browser checks of someone else's mods are verified there only in the maintainers' virtual machines, never on real hardware. On a Mac it stops after your approval (see above).
+**1. Install ModJolt in Claude Code** (once): `/plugin install modjolt --marketplace modjolt/modjolt`. One plugin brings the skill and the `modjolt` command, pinned to the current release.
+
+**2.** For Linux: paste this into Claude Code on a Linux machine. This mod is not yet verified on Linux; browser checks of someone else's mods are verified there only in the maintainers' virtual machines, never on real hardware. On a Mac it stops after your approval (see above).
 
 ```text
-Give me mermaid-js/mermaid with this exact mod: https://github.com/modjolt/mermaid-er-not-null/tree/045de8d49f77fe8f6c408dfe2ece6c0e24d98c62/er-not-null and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.4.0-rc.3 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is 0157dd5af28eb511f6777d3ef3fb35b0e6e86d9928a8ddb3c059999b18410053. Use a fresh copy of the Mermaid version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+Give me mermaid-js/mermaid with this exact mod: https://github.com/modjolt/mermaid-er-not-null/tree/045de8d49f77fe8f6c408dfe2ece6c0e24d98c62/er-not-null and nothing else. Use ModJolt from its Claude Code plugin; if ModJolt is not installed, stop and ask me to run /plugin install modjolt --marketplace modjolt/modjolt first. Use a fresh copy of the mermaid version the mod names. Show me what the mod changes and stop for my own approval before any third-party code runs. Then open the working app.
 ```
 
 This link is pinned to one exact version (commit `045de8d49f77fe8f6c408dfe2ece6c0e24d98c62`); this page can change, the pinned files can't.
 
 **Before you paste it:**
 - Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
-- It needs Claude Code on macOS (Apple silicon) or Linux ([see PLATFORMS](https://github.com/modjolt/modjolt/blob/main/docs/PLATFORMS.md)), Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), on Linux also bubblewrap and Chromium from the distribution (not a snap), and a few GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
+- It needs Claude Code on macOS (Apple silicon) or Linux ([see PLATFORMS](https://github.com/modjolt/modjolt/blob/main/docs/PLATFORMS.md)), Node.js 22, git, on Linux also bubblewrap and Chromium from the distribution (not a snap), and a few GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
 - Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
 
 **What it does and doesn't do:** `NN` is accepted as an erDiagram attribute key, alone or combined with PK, FK and UK in any order, with or without a comment, and is drawn in the existing key column like the other keys. Checked in headless Chrome against the built mermaid.min.js: a diagram using NN fails to parse on stock and renders with the expected keys on every row with the mod; five existing erDiagrams (the docs example, every PK/FK/UK combination, comments, the `"NN"` comment workaround) render byte-identical SVG to stock. Mermaid's erDiagram parser and erDb tests pass (864, with 1 new). Limit: `NN` becomes a reserved word inside entity blocks, like PK. It answers [mermaid#4429](https://github.com/mermaid-js/mermaid/issues/4429).
