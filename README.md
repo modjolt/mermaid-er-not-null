@@ -5,7 +5,7 @@
 
 **Official ModJolt mod.** Not endorsed by the Mermaid project.
 
-**Not a Mac install.** It has not been checked on Linux yet: canvas needs Node headers in the no-network install step; ModJolt fetches them through its reviewed, pinned prefetch, not yet re-verified for this mod.
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Linux is not recorded.
 
 ![Mermaid erDiagram with attributes keyed PK,NN, FK,NN and UK,NN in the key column](images/nn-keys.png)
 
@@ -19,7 +19,7 @@ In [Mermaid](https://github.com/mermaid-js/mermaid) **mermaid@12.4.1**, an `NN` 
 /plugin install modjolt --marketplace modjolt/modjolt
 ```
 
-**2.** On Linux, paste. It has not been checked there yet. On a Mac, this does not produce a running app.
+**2.** Paste:
 
 ```text
 Give me mermaid-js/mermaid with this exact mod: https://github.com/modjolt/mermaid-er-not-null/tree/045de8d49f77fe8f6c408dfe2ece6c0e24d98c62/er-not-null and nothing else. Use ModJolt from its Claude Code plugin; if ModJolt is not installed, stop and ask me to run /plugin install modjolt --marketplace modjolt/modjolt first. Use a fresh copy of the mermaid version the mod names. Show me what the mod changes and stop for my own approval before any third-party code runs. Then open the working app.
@@ -39,7 +39,7 @@ Nothing from the mod runs until you approve it in your own terminal. The link is
 
 | | Application runtime | Check record |
 |---|---|---|
-| macOS | Not supported. | Not recorded. Not run in the Mac Linux VM either. |
+| macOS | Native. Installed, built and the feature tried on a Mac, 2026-12-15, with ModJolt 0.4.0-rc.6. | Its checks need a browser and do not run on a Mac when you add the mod. They passed on the maintainers' Mac when the mod was saved, 2026-12-13. Code: Mermaid mermaid@12.4.1, mod tree `045de8d49f77fe8f6c408dfe2ece6c0e24d98c62`. Evidence: `er-not-null/images/nn-keys.png` in that tree. Checks: `nn-key-rendered` and `stock-unchanged`. |
 | Linux | The app can run on Linux. | Not recorded. Canvas needs Node headers in the no-network install step; ModJolt fetches them through its reviewed, pinned prefetch, not yet re-verified for this mod. |
 
 Checked with Node.js 22. pnpm: on macOS use pnpm 10 or 11 (pnpm 12 cannot install isolated). Builds the app before its checks.
