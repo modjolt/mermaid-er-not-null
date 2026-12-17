@@ -1,5 +1,7 @@
 # Mermaid: NOT NULL key in erDiagram
 
+> **Archived on 2026-12-17.** This mod was made for Mermaid 12.4.1 and was not moved to [Mermaid 13](https://github.com/mermaid-js/mermaid/releases), which is out now. For `NN` in Mermaid itself, follow [mermaid #4429](https://github.com/mermaid-js/mermaid/issues/4429). What is here stays available for people still on 12.4.1.
+
 <!-- modjolt:generated start -->
 <img src="images/modjolt-mark.png" alt="ModJolt" width="160">
 
