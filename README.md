@@ -11,6 +11,8 @@
 
 In [Mermaid](https://github.com/mermaid-js/mermaid) **mermaid@12.4.1**, an `NN` (NOT NULL) attribute key in erDiagram, next to PK, FK and UK.
 
+**Asked for in** [mermaid #4429](https://github.com/mermaid-js/mermaid/issues/4429) ([our answer](https://github.com/mermaid-js/mermaid/issues/4429#issuecomment-7668944795)).
+
 ## Install
 
 **1.** Once, in Claude Code:
