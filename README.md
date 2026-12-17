@@ -5,8 +5,6 @@
 
 **Official ModJolt mod.** Not endorsed by the Mermaid project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Not tried on Linux yet.
-
 ![Mermaid erDiagram with attributes keyed PK,NN, FK,NN and UK,NN in the key column](images/nn-keys.png)
 
 In [Mermaid](https://github.com/mermaid-js/mermaid) **mermaid@12.4.1**, an `NN` (NOT NULL) attribute key in erDiagram, next to PK, FK and UK.
@@ -14,6 +12,8 @@ In [Mermaid](https://github.com/mermaid-js/mermaid) **mermaid@12.4.1**, an `NN` 
 **Asked for in** [mermaid #4429](https://github.com/mermaid-js/mermaid/issues/4429) ([our answer](https://github.com/mermaid-js/mermaid/issues/4429#issuecomment-7668944795)).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Not tried on Linux yet.
 
 **1.** Once, in Claude Code:
 
