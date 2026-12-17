@@ -7,7 +7,7 @@
 
 ![Mermaid erDiagram with attributes keyed PK,NN, FK,NN and UK,NN in the key column](images/nn-keys.png)
 
-In [Mermaid](https://github.com/mermaid-js/mermaid) **mermaid@12.4.1**, an `NN` (NOT NULL) attribute key in erDiagram, next to PK, FK and UK.
+In [Mermaid](https://github.com/mermaid-js/mermaid) **mermaid@12.4.1**, an `NN` (NOT NULL) attribute key in erDiagram, next to PK, FK and UK. Mermaid 13.0.0, from 2026-12-16, does not have it (tried on 2026-12-17), and this mod does not work on 13 yet.
 
 **Asked for in** [mermaid #4429](https://github.com/mermaid-js/mermaid/issues/4429) ([our answer](https://github.com/mermaid-js/mermaid/issues/4429#issuecomment-7668944795)).
 
